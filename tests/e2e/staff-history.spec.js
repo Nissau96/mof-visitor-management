@@ -161,10 +161,8 @@ test.describe("authenticated visit history", () => {
     await expect(visible(page.getByText("Synthetic History Visitor 01", { exact: true }))).toBeVisible();
     await expect(page.getByText("Showing 1–10 of 12 visits")).toBeVisible();
 
-    // Every layout ends with the copyright and credit line.
-    await expect(page.getByRole("contentinfo")).toContainText(
-      `© ${new Date().getFullYear()} Ministry of Finance`,
-    );
+    // Every layout ends with the credit line, and no copyright claim yet.
+    await expect(page.getByRole("contentinfo")).not.toContainText("©");
     await expect(page.getByRole("contentinfo")).toContainText("Developed and managed by PFMSD – SSU");
 
     expect(history.requests[0]).toMatchObject({
